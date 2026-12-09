@@ -1,0 +1,4 @@
+node_modules/
+/description.txt
+/package-lock.json
+/package.json
