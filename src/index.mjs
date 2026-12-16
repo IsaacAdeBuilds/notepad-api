@@ -1,11 +1,10 @@
 import express from "express"
+import notesRouter from "./routes/notesRoutes.mjs";
 const app = express();
 
 app.use(express.json());
+app.use("/api/v1", notesRouter);
 
-app.get("/", (request, response) => {
-response.status(200).send("Hi there, welcome to my Notepad API!!");
-});
 app.listen( 3000, () => {
     console.log("The server is live!!!");
 });
