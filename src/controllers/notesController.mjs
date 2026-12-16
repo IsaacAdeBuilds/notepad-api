@@ -16,7 +16,7 @@ const addNote = async (request, response) => {
             }
 
         const notes = await readNotes();
-        notes.push({id: id(), ...request.body});
+        notes.push({ id: id(), title, content });
         await saveNotes(notes);
         return response.status(201).json({msg: "Your note has been created successfully"})
         
