@@ -1,3 +1,4 @@
 node_modules/
 data/
 /Description.txt
+/helper.mjs
