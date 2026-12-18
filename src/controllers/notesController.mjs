@@ -71,7 +71,7 @@ const updateNoteById = async (request, response) => {
         const note = { id: id, title: title, content: content }
         notes[noteIndex] = note;
         await saveNotes(notes);
-        response.status(200).json({note, msg: "Your note has been updated successfully"})
+        return response.status(200).json({note, msg: "Your note has been updated successfully"})
 
     } catch (err){
         console.log("Error: ", err);
@@ -106,7 +106,7 @@ const deleteNote = async (request, response) => {
         }
         notes.splice(noteIndex, 1);
         await saveNotes(notes);
-        response.status(200).json({msg: "Your note has been deleted successfully"})
+        return response.status(200).json({msg: "Your note has been deleted successfully"})
 
     } catch (err){
         console.log("Error: ", err);
@@ -120,11 +120,11 @@ const deleteAllNotes = async (request, response) => {
     try {
         const notes = await readNotes();
         if (notes.length === 0){
-            response.status(200).json({msg: "There are no notes to delete!"});
+            return response.status(200).json({msg: "There are no notes to delete!"});
         }
         notes.length = 0;
         await saveNotes(notes);
-        response.status(200).json({msg: "Your notes have been deleted successfully"})
+        return response.status(200).json({msg: "Your notes have been deleted successfully"})
 
     } catch (err){
         console.log("Error: ", err);
