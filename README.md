@@ -210,53 +210,8 @@ Any path or method not listed above returns `404 Not Found` with `{ "msg": "Rout
 
 ## Try it out
 
-With the server running, in a second terminal:
-
-**macOS / Linux / Git Bash**
-
-```bash
-# Create a note
-curl -X POST http://localhost:3000/api/v1/notes \
-  -H "Content-Type: application/json" \
-  -d '{"title": "Shopping list", "content": "Milk, eggs, bread"}'
-
-# List notes
-curl http://localhost:3000/api/v1/notes
-
-# Get, update and delete a note (replace <id> with a real ID)
-curl http://localhost:3000/api/v1/notes/<id>
-curl -X PUT http://localhost:3000/api/v1/notes/<id> \
-  -H "Content-Type: application/json" \
-  -d '{"title": "Shopping list", "content": "Milk, eggs, bread, butter"}'
-curl -X DELETE http://localhost:3000/api/v1/notes/<id>
-
-# Delete all notes
-curl -X DELETE http://localhost:3000/api/v1/notes
-```
-
-**Windows PowerShell**
-
-```powershell
-# Create a note
-Invoke-RestMethod -Method Post -Uri http://localhost:3000/api/v1/notes `
-  -ContentType "application/json" `
-  -Body '{"title": "Shopping list", "content": "Milk, eggs, bread"}'
-
-# List notes
-Invoke-RestMethod http://localhost:3000/api/v1/notes
-
-# Get, update and delete a note (replace <id> with a real ID)
-Invoke-RestMethod http://localhost:3000/api/v1/notes/<id>
-Invoke-RestMethod -Method Put -Uri http://localhost:3000/api/v1/notes/<id> `
-  -ContentType "application/json" `
-  -Body '{"title": "Shopping list", "content": "Milk, eggs, bread, butter"}'
-Invoke-RestMethod -Method Delete -Uri http://localhost:3000/api/v1/notes/<id>
-
-# Delete all notes
-Invoke-RestMethod -Method Delete -Uri http://localhost:3000/api/v1/notes
-```
-
-You can also use a client such as [Postman](https://www.postman.com/), [Insomnia](https://insomnia.rest/) or the VS Code REST Client extension.
+With the server running:
+You can use a client such as [Postman](https://www.postman.com/), [Insomnia](https://insomnia.rest/) or the VS Code REST Client extension.
 
 ## Project structure
 
@@ -306,8 +261,6 @@ This project is built for learning and local use. Before using it for anything m
 
 - **Every save rewrites the whole file.** Two requests saving at the same moment can overwrite each other's changes.
 - **A crash during a write can corrupt `notes.json`**, after which reads fail until the file is fixed or deleted.
-- **There is no authentication.** Anyone who can reach the server can read, change and delete notes, including all of them at once.
-- **The port is fixed at 3000.**
 
 ## Roadmap
 
@@ -316,11 +269,9 @@ This project is built for learning and local use. Before using it for anything m
 - [x] Delete a note: `DELETE /api/v1/notes/:id`
 - [x] Delete all notes: `DELETE /api/v1/notes`
 - [x] Return the created note in the `201` response
+- [x] Configurable port through a `PORT` environment variable
 - [ ] Partial updates: `PATCH /api/v1/notes/:id`
 - [ ] `createdAt` and `updatedAt` timestamps
-- [ ] Configurable port through a `PORT` environment variable
-- [ ] Automated tests
-- [ ] Replace the JSON file with a database
 
 ## Contributing
 
