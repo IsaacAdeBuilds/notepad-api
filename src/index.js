@@ -1,5 +1,8 @@
+import "dotenv/config"
 import express from "express"
-import notesRouter from "./routes/notesRoutes.mjs";
+import notesRouter from "./routes/notesRoutes.js";
+
+const PORT = process.env.PORT || 3000;
 const app = express();
 
 app.use(express.json());
@@ -12,6 +15,6 @@ app.use((err, request, response, next) => {
     return response.status(err.status ?? 500).json({msg: err.type === "entity.parse.failed" ? "Invalid JSON" : "Something went wrong!"})
     });
 
-app.listen( 3000, () => {
+app.listen( PORT, () => {
     console.log("The server is live!!!");
 });

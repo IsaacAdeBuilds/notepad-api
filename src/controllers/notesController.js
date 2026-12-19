@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto"
-import { readNotes, saveNotes } from "../repositories/notesRepository.mjs";
+import { readNotes, saveNotes } from "../repositories/notesRepository.js";
 
 const addNote = async (request, response) => {
     try {

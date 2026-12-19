@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { addNote, getNotes, getNoteById, updateNoteById, deleteNote, deleteAllNotes } from "../controllers/notesController.mjs";
+import { addNote, getNotes, getNoteById, updateNoteById, deleteNote, deleteAllNotes } from "../controllers/notesController.js";
 const router = Router();
 
 router.post ("/notes", addNote);
